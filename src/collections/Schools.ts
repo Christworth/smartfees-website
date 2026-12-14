@@ -65,6 +65,7 @@ export const Schools: CollectionConfig = {
           name: 'schoolType',
           type: 'select',
           options: [
+            { label: 'Kindergarten / nursery', value: 'kindergarten' },
             { label: 'Primary', value: 'primary' },
             { label: 'Secondary', value: 'secondary' },
             { label: 'Primary and secondary', value: 'combined' },

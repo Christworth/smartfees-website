@@ -77,12 +77,17 @@ export function MapLegend() {
 
 export function SchoolMap({ schools, titleId }: { schools: Pick<School, 'district' | 'status'>[]; titleId: string }) {
   const counts = countByDistrict(schools)
-  const { width, height, country, districts } = MALAWI_MAP
+  const { width, height, country, districts, lakes } = MALAWI_MAP
 
   return (
     <figure className="school-map">
       <svg viewBox={`0 0 ${width} ${height}`} role="group" aria-labelledby={titleId}>
         <path className="map-country" d={country} />
+        {lakes.map((l) => (
+          <path key={l.name} className="map-water" d={l.d}>
+            <title>{l.name}</title>
+          </path>
+        ))}
         {districts.map((d) => (
           <path key={d.name} className={`map-district${counts.has(d.name) ? ' has-schools' : ''}`} d={d.d}>
             <title>{d.name}</title>
@@ -116,7 +121,7 @@ export function SchoolMap({ schools, titleId }: { schools: Pick<School, 'distric
         <a href="https://www.geoboundaries.org" rel="noopener">
           geoBoundaries
         </a>{' '}
-        (CC BY 4.0)
+        (CC BY 4.0). Lakes: Natural Earth.
         </p>
       </figcaption>
     </figure>

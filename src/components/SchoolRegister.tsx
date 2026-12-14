@@ -1,6 +1,14 @@
 import { mediaUrl } from '@/lib/payload'
 import type { School } from '@/payload-types'
 
+const TYPE_LABEL: Record<NonNullable<School['schoolType']>, string> = {
+  kindergarten: 'Kindergarten',
+  primary: 'Primary',
+  secondary: 'Secondary',
+  combined: 'Primary and secondary',
+  tertiary: 'College',
+}
+
 const initials = (name: string) =>
   name
     .split(/\s+/)
@@ -25,6 +33,7 @@ export function SchoolRegister({ schools, empty }: { schools: School[]; empty: s
               <div>
                 <div className="name">{s.name}</div>
                 <div className="where">
+                  {s.schoolType ? `${TYPE_LABEL[s.schoolType]} · ` : ''}
                   {s.district}
                   {s.region ? ` · ${s.region} Region` : ''}
                 </div>

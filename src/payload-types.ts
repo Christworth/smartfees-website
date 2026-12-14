@@ -235,9 +235,15 @@ export interface School {
   id: number;
   name: string;
   logo?: (number | null) | Media;
+  /**
+   * One of Malawi’s 28 districts, e.g. Lilongwe, Mzimba, Nkhata Bay. Used to place the school on the map.
+   */
   district: string;
+  /**
+   * Filled in from the district if left empty.
+   */
   region?: ('Northern' | 'Central' | 'Southern') | null;
-  schoolType?: ('primary' | 'secondary' | 'combined' | 'tertiary') | null;
+  schoolType?: ('kindergarten' | 'primary' | 'secondary' | 'combined' | 'tertiary') | null;
   status: 'onboarding' | 'live';
   dateJoined?: string | null;
   website?: string | null;
