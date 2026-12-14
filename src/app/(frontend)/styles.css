@@ -310,7 +310,9 @@ p { margin: 0; max-width: 62ch; }
 .search-bar.fill { margin-top: 0; }
 
 .app-badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.qr { max-width: 200px; background: var(--leaf); padding: 12px; border-radius: var(--radius); }
+.qr { margin: 0; width: 224px; background: var(--leaf); padding: 12px; border-radius: var(--radius); text-align: center; }
+.qr img { width: 200px; height: 200px; }
+.qr figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
 
 /* ---------- Closing band + footer ---------- */
 .closing { padding: var(--space-section) 0; }
@@ -364,3 +366,40 @@ html { -webkit-tap-highlight-color: rgba(66, 118, 240, 0.2); }
 .contact-list-page dt { color: var(--muted); }
 .contact-list-page a { font-size: 1.15rem; font-weight: 600; }
 .contact-list-footer dt { color: var(--on-cover-soft); }
+
+/* Legal pages: contents list beside the text */
+.legal { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.legal-toc { position: sticky; top: 96px; border-top: 2px solid var(--ink); padding-top: 14px; }
+.legal-toc-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.legal-toc ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+.legal-toc li { counter-increment: toc; }
+.legal-toc a { display: flex; gap: 10px; padding: 8px 0; min-height: 40px; text-decoration: none; color: var(--ink); font-weight: 500; }
+.legal-toc a::before { content: counter(toc); font-family: var(--mono); color: var(--serial); min-width: 1.4em; }
+.legal-toc a:hover { color: var(--carbon); text-decoration: underline; }
+.legal .prose h2 { font-size: 1.5rem; margin-top: 2em; scroll-margin-top: 96px; }
+.legal .prose h2:first-child { margin-top: 0; }
+.legal .prose ul { padding-left: 1.2em; }
+.legal .prose li + li { margin-top: 0.5em; }
+.table-scroll { overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.98rem; border-top: 2px solid var(--ink); }
+.prose th { text-align: left; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 8px 0; }
+.prose td { padding: 12px 12px 12px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+@media (max-width: 900px) {
+  .legal { grid-template-columns: 1fr; }
+  .legal-toc { position: static; }
+  .legal-toc ol { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .legal-toc a { min-height: 44px; }
+}
+@media (max-width: 420px) { .legal-toc ol { grid-template-columns: 1fr; } }
+.form-privacy { font-size: 0.9rem; color: var(--muted); }
+
+/* Download page */
+.download-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; }
+.download-note { font-size: 1rem !important; margin-top: 16px !important; }
+.install-steps { list-style: none; margin: 0; padding: 0; grid-template-columns: 1fr !important; gap: 20px; }
+.install-steps .stub { border-left: 0; padding-left: 0; }
+@media (max-width: 760px) {
+  .download-head { grid-template-columns: 1fr; }
+  .download-head .qr { display: none; } /* on a phone, the button is quicker than scanning */
+  .app-badges .button { width: 100%; }
+}

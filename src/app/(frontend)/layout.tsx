@@ -109,7 +109,8 @@ export default async function FrontendLayout({ children }: { children: React.Rea
               </div>
             </div>
             <p className="footer-legal">
-              © {year} Smart Technologies Ltd · <Link href="/privacy">Privacy and terms</Link>
+              © {year} Smart Technologies Ltd · <Link href="/privacy">Privacy notice</Link> ·{' '}
+              <Link href="/terms">Terms of use</Link>
             </p>
           </div>
         </footer>

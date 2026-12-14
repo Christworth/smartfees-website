@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useActionState } from 'react'
 
 import { submitEnquiry, type EnquiryState } from '@/app/(frontend)/actions'
@@ -104,6 +105,10 @@ export function EnquiryForm({ type, serial = '000001', title, note, compact = fa
                     {state.message}
                   </p>
                 )}
+                <p className="form-privacy">
+                  We use these details only to reply to you. See our{' '}
+                  <Link href="/privacy">Privacy notice</Link>.
+                </p>
                 <button className="button" type="submit" disabled={pending}>
                   {pending ? 'Sending…' : type === 'demo' ? 'Request a demo' : 'Send message'}
                 </button>
