@@ -81,6 +81,9 @@ export default async function FrontendLayout({ children }: { children: React.Rea
                     <Link href="/stories">Stories</Link>
                   </li>
                   <li>
+                    <Link href="/promotions">Promotions</Link>
+                  </li>
+                  <li>
                     <Link href="/about">About</Link>
                   </li>
                 </ul>

@@ -3,10 +3,12 @@ import Link from 'next/link'
 import { Closing } from '@/components/Closing'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { LearnerRecord } from '@/components/LearnerRecord'
+import { PromoBanner } from '@/components/PromoBanner'
 import { SchoolRegister } from '@/components/SchoolRegister'
 import { StoryCard } from '@/components/StoryCard'
 import { appLinks } from '@/lib/appLinks'
 import { getPayloadClient, mediaUrl } from '@/lib/payload'
+import { activePromotions } from '@/lib/promotions'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,6 +28,7 @@ export default async function HomePage() {
     payload.findGlobal({ slug: 'app-links', depth: 1 }),
   ])
   const { googlePlayUrl } = appLinks(app)
+  const [promotion] = await activePromotions()
   const steps = settings.steps?.length ? settings.steps : defaultSteps
 
   return (
@@ -59,6 +62,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {promotion && <PromoBanner promotion={promotion} />}
 
       <section className="section section-leaf" aria-labelledby="record-title">
         <div className="wrap record-grid">

@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { LearnerRecord } from '@/components/LearnerRecord'
 import { contactGroups } from '@/lib/contacts'
+import { activePromotions } from '@/lib/promotions'
+import Link from 'next/link'
 import { getPayloadClient } from '@/lib/payload'
 
 export const dynamic = 'force-dynamic'
@@ -13,6 +15,7 @@ export default async function ForSchoolsPage() {
   const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
   const faqs = settings.faqs?.filter((f) => f.audience === 'schools') ?? []
   const onboarding = contactGroups(settings).find((g) => g.purpose === 'onboarding')
+  const [promotion] = await activePromotions()
 
   return (
     <>
@@ -56,6 +59,13 @@ export default async function ForSchoolsPage() {
           <div className="section-head">
             <h2>Request a demo</h2>
             <p>Tell us about your school. We will call to arrange a visit or a video call at a time that suits you.</p>
+            {promotion && (
+              <p className="promo-inline">
+                <strong>{promotion.title}:</strong> parents at schools on Smartfees can win up to{' '}
+                {promotion.maxPercent ?? 20}% off Term 2 tuition.{' '}
+                <Link href={`/promotions#${promotion.slug}`}>How it works</Link>
+              </p>
+            )}
             {onboarding && (
               <p>
                 Prefer email? Write to{' '}

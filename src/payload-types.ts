@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     stories: Story;
+    promotions: Promotion;
     schools: School;
     partners: Partner;
     media: Media;
@@ -81,6 +82,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     stories: StoriesSelect<false> | StoriesSelect<true>;
+    promotions: PromotionsSelect<false> | PromotionsSelect<true>;
     schools: SchoolsSelect<false> | SchoolsSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -276,6 +278,62 @@ export interface Partner {
   createdAt: string;
 }
 /**
+ * Offers shown on /promotions and in a banner on the home page. A prize draw needs a MAGLA permit before it is advertised publicly.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "promotions".
+ */
+export interface Promotion {
+  id: number;
+  /**
+   * Short name, e.g. "Term 1, 2027 tuition draw".
+   */
+  title: string;
+  /**
+   * Used for the link to this offer, e.g. /promotions#term-1-2027
+   */
+  slug: string;
+  headline: string;
+  summary: string;
+  /**
+   * One line for the home-page banner.
+   */
+  bannerText?: string | null;
+  fundAmount?: number | null;
+  maxPercent?: number | null;
+  keyFacts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  steps?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Each row is one numbered clause.
+   */
+  terms?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Malawi Gaming and Lotteries Authority permit for the draw. Shown on the page once entered.
+   */
+  permitNumber?: string | null;
+  displayOrder?: number | null;
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiries".
  */
@@ -348,6 +406,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'stories';
         value: number | Story;
+      } | null)
+    | ({
+        relationTo: 'promotions';
+        value: number | Promotion;
       } | null)
     | ({
         relationTo: 'schools';
@@ -435,6 +497,44 @@ export interface StoriesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "promotions_select".
+ */
+export interface PromotionsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  headline?: T;
+  summary?: T;
+  bannerText?: T;
+  fundAmount?: T;
+  maxPercent?: T;
+  keyFacts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  steps?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  terms?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  permitNumber?: T;
+  displayOrder?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

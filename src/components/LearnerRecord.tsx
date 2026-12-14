@@ -16,6 +16,8 @@ export function LearnerRecord() {
     const el = ref.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (!('IntersectionObserver' in window)) return
+    // Already on screen when the page opens: show it as is, no animation.
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return
     el.classList.add('js-armed')
     const io = new IntersectionObserver(
       (entries) => {
