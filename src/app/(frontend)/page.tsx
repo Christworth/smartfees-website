@@ -4,7 +4,7 @@ import { Closing } from '@/components/Closing'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { LearnerRecord } from '@/components/LearnerRecord'
 import { PromoBanner } from '@/components/PromoBanner'
-import { SchoolRegister } from '@/components/SchoolRegister'
+import { DistrictSummary, MapLegend, SchoolMap } from '@/components/SchoolMap'
 import { StoryCard } from '@/components/StoryCard'
 import { appLinks } from '@/lib/appLinks'
 import { getPayloadClient, mediaUrl } from '@/lib/payload'
@@ -23,7 +23,7 @@ export default async function HomePage() {
   const [settings, partners, schools, stories, app] = await Promise.all([
     payload.findGlobal({ slug: 'site-settings', depth: 1 }),
     payload.find({ collection: 'partners', limit: 12, depth: 1, overrideAccess: false }),
-    payload.find({ collection: 'schools', sort: '-featured', limit: 6, depth: 1, overrideAccess: false }),
+    payload.find({ collection: 'schools', limit: 1000, depth: 0, overrideAccess: false, select: { district: true, status: true } }),
     payload.find({ collection: 'stories', limit: 3, depth: 1, overrideAccess: false }),
     payload.findGlobal({ slug: 'app-links', depth: 1 }),
   ])
@@ -135,20 +135,23 @@ export default async function HomePage() {
 
       <div className="perforation perforation-on-leaf" aria-hidden="true" style={{ backgroundColor: 'var(--pink)' }} />
       <section className="section section-pink" aria-labelledby="register-title">
-        <div className="wrap two-col">
-          <div className="section-head">
-            <h2 id="register-title">On the register.</h2>
-            <p>Schools already collecting fees with Smartfees, or being set up now.</p>
-            <div className="actions" style={{ marginTop: 12 }}>
+        <div className="wrap map-grid">
+          <div className="map-intro">
+            <div className="section-head">
+              <h2 id="register-title">Schools on Smartfees, across Malawi.</h2>
+              <p>Schools already collecting fees with Smartfees, and schools being set up now.</p>
+            </div>
+            <MapLegend />
+          </div>
+          <SchoolMap schools={schools.docs} titleId="register-title" />
+          <div className="map-list">
+            <DistrictSummary schools={schools.docs} />
+            <div className="actions" style={{ marginTop: 24 }}>
               <Link className="button" href="/schools">
                 Find your school
               </Link>
             </div>
           </div>
-          <SchoolRegister
-            schools={schools.docs}
-            empty="The first schools are being set up now. Yours could be next."
-          />
         </div>
       </section>
 

@@ -451,3 +451,42 @@ html { -webkit-tap-highlight-color: rgba(66, 118, 240, 0.2); }
 .permit { margin-top: 18px; font-weight: 600; }
 .muted-note { margin-top: 18px; color: var(--muted); font-size: 0.95rem; }
 .promo-inline { background: var(--yellow); border-radius: var(--radius); padding: 14px 16px; color: var(--ink); }
+
+/* ---------- School map ---------- */
+.map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); grid-template-areas: 'intro map' 'list map'; column-gap: clamp(32px, 6vw, 80px); row-gap: 8px; align-items: start; }
+.map-intro { grid-area: intro; }
+.map-list { grid-area: list; }
+.school-map { grid-area: map; }
+.school-map { margin: 0; justify-self: center; width: 100%; max-width: 400px; }
+.school-map svg { display: block; width: 100%; height: auto; max-height: 760px; overflow: visible; }
+.school-map figcaption { margin-top: 10px; font-size: 0.8rem; color: var(--pink-ink); text-align: center; }
+.school-map figcaption p { max-width: none; }
+.school-map figcaption a { color: inherit; }
+.map-country { fill: #fbe6eb; }
+.map-district { fill: #ffffff; stroke: var(--pink-ink); stroke-opacity: 0.4; stroke-width: 0.7; stroke-linejoin: round; }
+.map-district.has-schools { fill: #dbe5ff; stroke: var(--cover); stroke-opacity: 0.7; }
+.map-lake { font: italic 600 12px var(--sans); fill: var(--pink-ink); opacity: 0.55; letter-spacing: 0.12em; }
+.sym circle, .sym path { vector-effect: non-scaling-stroke; }
+.sym-live circle { fill: var(--button); stroke: #fff; stroke-width: 2; }
+.sym-live text { fill: #fff; font: 700 9px var(--sans); }
+.sym-onboarding path { fill: #fff; stroke: var(--serial); stroke-width: 2.5; stroke-linejoin: round; }
+.sym-onboarding text { fill: var(--serial); font: 700 9px var(--sans); }
+.map-marker .hit { fill: transparent; }
+.map-marker:hover .sym, .map-marker:focus-visible .sym { transform-box: fill-box; transform-origin: center; transform: scale(1.25); }
+.map-marker:focus-visible { outline: none; }
+.map-marker:focus-visible .hit { stroke: var(--blue); stroke-width: 3; }
+.sym { transition: transform 0.2s var(--ease-out); }
+.map-legend { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; font-weight: 600; color: var(--ink); }
+.map-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.district-summary { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.district-summary li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(74, 15, 31, 0.2); }
+.district-summary a { font-weight: 700; color: var(--ink); min-height: 44px; display: inline-flex; align-items: center; }
+.district-summary li > span { display: inline-flex; gap: 14px; font-size: 0.95rem; }
+.count-live { color: var(--carbon); font-weight: 700; }
+.count-onboarding { color: #8f0b21; font-weight: 700; } /* darker red: 4.5:1+ on the pink ground */
+.map-empty { color: var(--pink-ink); }
+@media (max-width: 900px) {
+  .map-grid { grid-template-columns: 1fr; grid-template-areas: 'intro' 'map' 'list'; row-gap: 24px; }
+  .school-map { max-width: 320px; }
+  .school-map svg { max-height: 70vh; }
+}
