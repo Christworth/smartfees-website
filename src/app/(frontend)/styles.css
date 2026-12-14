@@ -352,3 +352,15 @@ html { -webkit-tap-highlight-color: rgba(66, 118, 240, 0.2); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Contact emails, grouped by purpose */
+.contact-list { margin: 0; display: grid; gap: 18px; }
+.contact-list > div { display: grid; gap: 4px; }
+.contact-list dt { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.contact-list dd { margin: 0; }
+.contact-list a { overflow-wrap: anywhere; display: inline-block; padding: 6px 0; min-height: 44px; line-height: 32px; }
+.contact-list-page { border-top: 2px solid var(--ink); padding-top: 18px; }
+.contact-list-page > div + div { border-top: 1px solid var(--rule); padding-top: 18px; }
+.contact-list-page dt { color: var(--muted); }
+.contact-list-page a { font-size: 1.15rem; font-weight: 600; }
+.contact-list-footer dt { color: var(--on-cover-soft); }

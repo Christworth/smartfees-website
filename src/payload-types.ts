@@ -639,6 +639,16 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Shown in the footer, on the Contact page and next to the demo form. Rows with the same purpose are grouped. If empty, the built-in Smartfees addresses are shown.
+   */
+  contacts?:
+    | {
+        purpose: 'onboarding' | 'technical' | 'general';
+        email: string;
+        id?: string | null;
+      }[]
+    | null;
   phone?: string | null;
   /**
    * International format, e.g. 265...
@@ -708,6 +718,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
+        id?: T;
+      };
+  contacts?:
+    | T
+    | {
+        purpose?: T;
+        email?: T;
         id?: T;
       };
   phone?: T;
