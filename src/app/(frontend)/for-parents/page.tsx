@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+import { PromoBanner } from '@/components/PromoBanner'
 import { getPayloadClient } from '@/lib/payload'
+import { activePromotions } from '@/lib/promotions'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'For parents' }
@@ -16,6 +18,7 @@ export default async function ForParentsPage() {
   const payload = await getPayloadClient()
   const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
   const faqs = settings.faqs?.filter((f) => f.audience === 'parents') ?? []
+  const [promotion] = await activePromotions()
 
   return (
     <>
@@ -25,6 +28,8 @@ export default async function ForParentsPage() {
           <p>No queue at the bank, no slip to carry to school. Smartfees will never ask for your PIN.</p>
         </div>
       </section>
+
+      {promotion && <PromoBanner promotion={promotion} />}
 
       <section className="section section-yellow">
         <div className="wrap">

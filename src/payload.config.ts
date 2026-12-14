@@ -8,6 +8,7 @@ import { fileURLToPath } from 'url'
 import { Enquiries } from './collections/Enquiries'
 import { Media } from './collections/Media'
 import { Partners } from './collections/Partners'
+import { Promotions } from './collections/Promotions'
 import { Schools } from './collections/Schools'
 import { Stories } from './collections/Stories'
 import { Users } from './collections/Users'
@@ -25,7 +26,7 @@ export default buildConfig({
     meta: { titleSuffix: ' | Smartfees admin' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Stories, Schools, Partners, Media, Enquiries, Users],
+  collections: [Stories, Promotions, Schools, Partners, Media, Enquiries, Users],
   globals: [SiteSettings, AppLinks],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
