@@ -51,3 +51,4 @@ node_modules/
 
 # Uploaded media (local dev)
 /media
+.impeccable/review/

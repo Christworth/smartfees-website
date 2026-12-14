@@ -37,20 +37,22 @@ export default async function StoryPage({ params }: Props) {
   const cover = mediaUrl(story.coverImage, 'hero')
 
   return (
-    <article className="section">
-      <div className="wrap prose">
-        <h1>{story.title}</h1>
-        <p className="muted">
-          {story.publishedAt &&
-            new Date(story.publishedAt).toLocaleDateString('en-GB', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-            })}
-          {story.author ? ` · ${story.author}` : ''}
-        </p>
-        {cover && <img src={cover} alt={mediaAlt(story.coverImage)} />}
-        <RichText data={story.body} />
+    <article>
+      <header className="page-head on-cover">
+        <div className="wrap">
+          <h1>{story.title}</h1>
+          <p className="num" style={{ fontSize: '1rem' }}>
+            {story.publishedAt &&
+              new Date(story.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+            {story.author ? ` · ${story.author}` : ''}
+          </p>
+        </div>
+      </header>
+      <div className="section section-leaf">
+        <div className="wrap prose">
+          {cover && <img src={cover} alt={mediaAlt(story.coverImage)} style={{ marginTop: 0 }} />}
+          <RichText data={story.body} />
+        </div>
       </div>
     </article>
   )

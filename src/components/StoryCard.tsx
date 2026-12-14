@@ -12,16 +12,20 @@ const categoryLabel: Record<Story['category'], string> = {
 
 export function StoryCard({ story }: { story: Story }) {
   const cover = mediaUrl(story.coverImage, 'card')
+  const date = story.publishedAt
+    ? new Date(story.publishedAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+    : null
   return (
-    <article className="card">
-      <Link href={`/stories/${story.slug}`}>
-        {cover && <img src={cover} alt={mediaAlt(story.coverImage)} loading="lazy" />}
-        <div className="card-body">
-          <span className="badge">{categoryLabel[story.category]}</span>
-          <h3>{story.title}</h3>
-          <p className="muted">{story.summary}</p>
+    <Link className="receipt-card" href={`/stories/${story.slug}`}>
+      {cover ? <img src={cover} alt={mediaAlt(story.coverImage)} loading="lazy" /> : <span />}
+      <div className="body">
+        <div className="meta">
+          <span>{categoryLabel[story.category]}</span>
+          {date && <span className="num">{date}</span>}
         </div>
-      </Link>
-    </article>
+        <h3>{story.title}</h3>
+        <p>{story.summary}</p>
+      </div>
+    </Link>
   )
 }

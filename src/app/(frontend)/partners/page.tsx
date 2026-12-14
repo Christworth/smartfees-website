@@ -16,50 +16,49 @@ const groups: { value: Partner['category']; label: string }[] = [
 
 export default async function PartnersPage() {
   const payload = await getPayloadClient()
-  const partners = await payload.find({
-    collection: 'partners',
-    limit: 100,
-    depth: 1,
-    overrideAccess: false,
-  })
+  const partners = await payload.find({ collection: 'partners', limit: 100, depth: 1, overrideAccess: false })
 
   return (
-    <section className="section">
-      <div className="wrap">
-        <h1>Partners</h1>
-        <p className="muted">The organisations that make Smartfees payments possible.</p>
-        {partners.docs.length === 0 && <p className="muted">Partner profiles are coming soon.</p>}
-        {groups.map((g) => {
-          const items = partners.docs.filter((p) => p.category === g.value)
-          if (!items.length) return null
-          return (
-            <div key={g.value} style={{ marginTop: 40 }}>
-              <h2>{g.label}</h2>
-              <div className="grid">
-                {items.map((p) => {
-                  const logo = mediaUrl(p.logo, 'thumbnail')
-                  return (
-                    <div className="card" key={p.id}>
-                      <div className="logo-tile">
-                        {logo ? <img src={logo} alt={p.name} loading="lazy" /> : <strong>{p.name}</strong>}
+    <>
+      <section className="page-head on-cover">
+        <div className="wrap">
+          <h1>The partners behind every payment.</h1>
+          <p>The organisations that carry Smartfees payments from parents to schools.</p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap">
+          {partners.docs.length === 0 && (
+            <p style={{ fontSize: '1.15rem', color: 'var(--muted)' }}>Partner profiles are coming soon.</p>
+          )}
+          {groups.map((g) => {
+            const items = partners.docs.filter((p) => p.category === g.value)
+            if (!items.length) return null
+            return (
+              <div key={g.value} style={{ marginBottom: 56 }}>
+                <h2 style={{ fontSize: '1.6rem', marginBottom: 20 }}>{g.label}</h2>
+                <div className="receipts">
+                  {items.map((p) => {
+                    const logo = mediaUrl(p.logo, 'card')
+                    return (
+                      <div className="receipt-card" key={p.id}>
+                        <div style={{ display: 'grid', placeItems: 'center', height: 140, padding: 24, borderBottom: '2px dotted var(--rule)' }}>
+                          {logo ? <img src={logo} alt={p.name} style={{ maxHeight: 80, width: 'auto', border: 0, aspectRatio: 'auto' }} /> : <strong style={{ fontSize: '1.4rem' }}>{p.name}</strong>}
+                        </div>
+                        <div className="body">
+                          <h3>{p.name}</h3>
+                          {p.description && <p>{p.description}</p>}
+                          {p.website && <a href={p.website} rel="noopener">Visit website</a>}
+                        </div>
                       </div>
-                      <div className="card-body">
-                        <h3>{p.name}</h3>
-                        {p.description && <p className="muted">{p.description}</p>}
-                        {p.website && (
-                          <a href={p.website} rel="noopener">
-                            Visit website
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  )
-                })}
+                    )
+                  })}
+                </div>
               </div>
-            </div>
-          )
-        })}
-      </div>
-    </section>
+            )
+          })}
+        </div>
+      </section>
+    </>
   )
 }
