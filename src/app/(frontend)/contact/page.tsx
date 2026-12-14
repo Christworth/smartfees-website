@@ -6,12 +6,18 @@ export const metadata: Metadata = { title: 'Contact' }
 
 export default function ContactPage() {
   return (
-    <section className="section">
-      <div className="wrap">
-        <h1>Contact us</h1>
-        <p className="muted">Questions about Smartfees? Send us a message and we will reply.</p>
-        <EnquiryForm type="contact" />
-      </div>
-    </section>
+    <>
+      <section className="page-head on-cover">
+        <div className="wrap">
+          <h1>Talk to the Smartfees team.</h1>
+          <p>Questions from schools, parents or partners. We reply by phone or email.</p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap" style={{ maxWidth: 760 }}>
+          <EnquiryForm type="contact" serial="000003" />
+        </div>
+      </section>
+    </>
   )
 }

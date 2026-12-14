@@ -1,7 +1,13 @@
-import type { Metadata } from 'next'
+import '@fontsource/schibsted-grotesk/400.css'
+import '@fontsource/schibsted-grotesk/500.css'
+import '@fontsource/schibsted-grotesk/700.css'
+import '@fontsource/schibsted-grotesk/800.css'
+import '@fontsource/spline-sans-mono/500.css'
+import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import React from 'react'
 
+import { MainNav } from '@/components/MainNav'
 import { getPayloadClient } from '@/lib/payload'
 import './styles.css'
 
@@ -9,94 +15,107 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || 'https://smartfees.mw'),
-  title: { default: 'Smartfees | School fees, paid from your phone', template: '%s | Smartfees' },
+  title: { default: 'Smartfees | School fees, receipted and filed', template: '%s | Smartfees' },
   description:
-    'Smartfees lets parents in Malawi pay school fees with mobile money or bank, and gives schools one clear view of every payment.',
+    'Parents in Malawi pay school fees with Airtel Money, TNM Mpamba or the bank. Smartfees writes the receipt and files it under the right learner.',
   icons: { icon: '/favicon.png' },
 }
 
-const nav = [
-  { href: '/for-schools', label: 'For schools' },
-  { href: '/for-parents', label: 'For parents' },
-  { href: '/schools', label: 'Schools' },
-  { href: '/partners', label: 'Partners' },
-  { href: '/stories', label: 'Stories' },
-  { href: '/contact', label: 'Contact' },
-]
+export const viewport: Viewport = { themeColor: '#0229aa' }
 
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
   const payload = await getPayloadClient()
   const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+  const year = new Date().getFullYear()
 
   return (
-    <html lang="en">
+    <html lang="en-MW">
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <header className="site-header">
+        <header className="site-header on-cover">
           <div className="wrap header-inner">
             <Link href="/" className="brand" aria-label="Smartfees home">
-              <img src="/logo.png" alt="" width={32} height={32} />
+              <img src="/logo-mark-white.png" alt="" width={34} height={34} />
               <span>Smartfees</span>
             </Link>
-            <nav aria-label="Main">
-              <ul>
-                {nav.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <Link href="/download" className="button button-small">
+            <MainNav />
+            <Link href="/download" className="button header-cta">
               Get the app
             </Link>
           </div>
         </header>
         <main id="main">{children}</main>
         <footer className="site-footer">
-          <div className="wrap footer-inner">
-            <div>
-              <p className="footer-brand">Smartfees</p>
-              <p>
-                A product of{' '}
-                <a href="https://smarttechnologies.mw" rel="noopener">
-                  Smart Technologies Ltd
-                </a>
-              </p>
-              <p className="muted">Smartfees will never ask for your PIN.</p>
-            </div>
-            <div>
-              {settings.phone && <p>Phone: {settings.phone}</p>}
-              {settings.email && (
-                <p>
-                  Email: <a href={`mailto:${settings.email}`}>{settings.email}</a>
+          <div className="wrap">
+            <div className="footer-grid">
+              <div>
+                <Link href="/" className="brand" aria-label="Smartfees home">
+                  <img src="/logo-mark-white.png" alt="" width={30} height={30} />
+                  <span>Smartfees</span>
+                </Link>
+                <p style={{ marginTop: 14 }}>
+                  A product of{' '}
+                  <a href="https://smarttechnologies.mw" rel="noopener">
+                    Smart Technologies Ltd
+                  </a>
+                  , Malawi.
                 </p>
-              )}
-              {settings.whatsapp && (
-                <p>
-                  <a href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`}>WhatsApp us</a>
-                </p>
-              )}
-            </div>
-            <div>
-              <ul className="footer-links">
-                <li>
-                  <Link href="/about">About</Link>
-                </li>
-                <li>
-                  <Link href="/privacy">Privacy and terms</Link>
-                </li>
-                {settings.socialLinks?.map((s) => (
-                  <li key={s.id}>
-                    <a href={s.url} rel="noopener">
-                      {s.platform}
-                    </a>
+                <p>Smartfees will never ask for your PIN.</p>
+              </div>
+              <div>
+                <ul>
+                  <li>
+                    <Link href="/for-schools">For schools</Link>
                   </li>
-                ))}
-              </ul>
+                  <li>
+                    <Link href="/for-parents">For parents</Link>
+                  </li>
+                  <li>
+                    <Link href="/schools">Schools on Smartfees</Link>
+                  </li>
+                  <li>
+                    <Link href="/stories">Stories</Link>
+                  </li>
+                  <li>
+                    <Link href="/about">About</Link>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <ul>
+                  {settings.phone && (
+                    <li>
+                      <a href={`tel:${settings.phone.replace(/\s/g, '')}`}>{settings.phone}</a>
+                    </li>
+                  )}
+                  {settings.whatsapp && (
+                    <li>
+                      <a href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`}>WhatsApp</a>
+                    </li>
+                  )}
+                  {settings.email && (
+                    <li>
+                      <a href={`mailto:${settings.email}`}>{settings.email}</a>
+                    </li>
+                  )}
+                  <li>
+                    <Link href="/contact">Contact us</Link>
+                  </li>
+                  {settings.socialLinks?.map((s) => (
+                    <li key={s.id}>
+                      <a href={s.url} rel="noopener">
+                        {s.platform}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
+            <p className="footer-legal">
+              © {year} Smart Technologies Ltd · <Link href="/privacy">Privacy and terms</Link>
+            </p>
           </div>
         </footer>
       </body>

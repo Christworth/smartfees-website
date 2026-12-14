@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
-
-import { getPayloadClient, mediaUrl } from '@/lib/payload'
 import type { Where } from 'payload'
 
+import { Closing } from '@/components/Closing'
+import { SchoolRegister } from '@/components/SchoolRegister'
+import { getPayloadClient } from '@/lib/payload'
+
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Schools using Smartfees' }
+export const metadata: Metadata = { title: 'Schools on Smartfees' }
 
 type Props = { searchParams: Promise<{ q?: string; region?: string }> }
 
@@ -20,63 +22,44 @@ export default async function SchoolsPage({ searchParams }: Props) {
     collection: 'schools',
     where: and.length ? { and } : undefined,
     sort: 'name',
-    limit: 200,
+    limit: 300,
     depth: 1,
     overrideAccess: false,
   })
 
   return (
-    <section className="section">
-      <div className="wrap">
-        <h1>Schools using Smartfees</h1>
-        <form className="stack" method="get" role="search" style={{ marginBottom: 32 }}>
-          <label>
-            Search by school or district
-            <input type="search" name="q" defaultValue={q} />
-          </label>
-          <label>
-            Region
-            <select name="region" defaultValue={region || ''}>
-              <option value="">All regions</option>
-              <option>Northern</option>
-              <option>Central</option>
-              <option>Southern</option>
-            </select>
-          </label>
-          <button className="button" type="submit">
-            Search
-          </button>
-        </form>
-
-        {schools.docs.length === 0 ? (
-          <p className="muted">No schools match yet.</p>
-        ) : (
-          <div className="grid">
-            {schools.docs.map((s) => {
-              const logo = mediaUrl(s.logo, 'thumbnail')
-              return (
-                <div className="card" key={s.id}>
-                  {logo && (
-                    <div className="logo-tile">
-                      <img src={logo} alt="" loading="lazy" />
-                    </div>
-                  )}
-                  <div className="card-body">
-                    <h3>{s.name}</h3>
-                    <p className="muted">
-                      {s.district}
-                      {s.region ? `, ${s.region} Region` : ''}
-                    </p>
-                    <span className={`badge ${s.status === 'live' ? 'badge-live' : ''}`}>
-                      {s.status === 'live' ? 'Live' : 'Onboarding'}
-                    </span>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        )}
-      </div>
-    </section>
+    <>
+      <section className="page-head on-cover">
+        <div className="wrap">
+          <h1>Is your school on Smartfees?</h1>
+          <p>Schools already collecting fees with Smartfees, and schools being set up now.</p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap">
+          <form className="fill search-bar" method="get" role="search">
+            <label>
+              School or district
+              <input type="search" name="q" defaultValue={q} placeholder="e.g. Lilongwe" />
+            </label>
+            <label>
+              Region
+              <select name="region" defaultValue={region || ''}>
+                <option value="">All regions</option>
+                <option>Northern</option>
+                <option>Central</option>
+                <option>Southern</option>
+              </select>
+            </label>
+            <button className="button" type="submit">Search</button>
+          </form>
+          <SchoolRegister
+            schools={schools.docs}
+            empty={q || region ? 'No school matches that search yet.' : 'The first schools are being set up now.'}
+          />
+        </div>
+      </section>
+      <Closing />
+    </>
   )
 }

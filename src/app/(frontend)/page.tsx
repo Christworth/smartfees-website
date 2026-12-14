@@ -1,126 +1,183 @@
 import Link from 'next/link'
 
+import { Closing } from '@/components/Closing'
+import { EnquiryForm } from '@/components/EnquiryForm'
+import { LearnerRecord } from '@/components/LearnerRecord'
+import { SchoolRegister } from '@/components/SchoolRegister'
 import { StoryCard } from '@/components/StoryCard'
-import { getPayloadClient, mediaAlt, mediaUrl } from '@/lib/payload'
+import { getPayloadClient, mediaUrl } from '@/lib/payload'
 
 export const dynamic = 'force-dynamic'
+
+const defaultSteps = [
+  { id: 'a', title: 'Your school joins', text: 'We set up your classes, learners and fee structure, term by term.' },
+  { id: 'b', title: 'Parents pay from their phones', text: 'Airtel Money, TNM Mpamba or the bank. Each payment gets a numbered receipt at once.' },
+  { id: 'c', title: 'The bursar sees every kwacha', text: 'Every receipt is filed under the right learner, with balances and reports ready.' },
+]
 
 export default async function HomePage() {
   const payload = await getPayloadClient()
   const [settings, partners, schools, stories] = await Promise.all([
     payload.findGlobal({ slug: 'site-settings', depth: 1 }),
-    payload.find({ collection: 'partners', limit: 20, depth: 1, overrideAccess: false }),
-    payload.find({
-      collection: 'schools',
-      where: { featured: { equals: true } },
-      limit: 6,
-      depth: 1,
-      overrideAccess: false,
-    }),
+    payload.find({ collection: 'partners', limit: 12, depth: 1, overrideAccess: false }),
+    payload.find({ collection: 'schools', sort: '-featured', limit: 6, depth: 1, overrideAccess: false }),
     payload.find({ collection: 'stories', limit: 3, depth: 1, overrideAccess: false }),
   ])
-  const heroImage = mediaUrl(settings.heroImage, 'hero')
+  const steps = settings.steps?.length ? settings.steps : defaultSteps
 
   return (
     <>
-      <section className="hero">
+      <section className="hero on-cover" aria-labelledby="hero-title">
         <div className="wrap hero-grid">
           <div>
-            <h1>{settings.heroTitle}</h1>
-            {settings.heroSubtitle && <p>{settings.heroSubtitle}</p>}
-            <div className="hero-actions">
-              <Link className="button" href="/for-schools">
-                Request a demo
-              </Link>
-              <Link className="button button-ghost" href="/for-parents">
-                How parents pay
+            <h1 id="hero-title">
+              Every school fee, <span className="ink">receipted and filed.</span>
+            </h1>
+            <p className="hero-lede">
+              Parents pay from their phones. Smartfees writes the receipt and files it under the
+              right learner, so your bursar knows who has paid without chasing slips.
+            </p>
+            <div className="hero-aside">
+              <p className="channels">
+                Paid with <strong>Airtel Money</strong>, <strong>TNM Mpamba</strong> or the{' '}
+                <strong>bank</strong>
+              </p>
+              <Link className="arrow-link" href="/for-parents">
+                Paying fees? How it works
               </Link>
             </div>
           </div>
-          {heroImage && <img src={heroImage} alt={mediaAlt(settings.heroImage)} />}
+          <div id="demo">
+            <EnquiryForm
+              type="demo"
+              compact
+              note="Leave your number and we will call to show your school how it works."
+            />
+          </div>
         </div>
       </section>
 
-      {settings.steps && settings.steps.length > 0 && (
-        <section className="section">
-          <div className="wrap">
-            <h2>How it works</h2>
-            <div className="grid steps">
-              {settings.steps.map((s) => (
-                <div className="step" key={s.id}>
-                  <h3>{s.title}</h3>
-                  <p className="muted">{s.text}</p>
-                </div>
-              ))}
+      <section className="section section-leaf" aria-labelledby="record-title">
+        <div className="wrap record-grid">
+          <LearnerRecord />
+          <div>
+            <div className="section-head">
+              <h2 id="record-title">From slips and SMS to one record per learner.</h2>
             </div>
-          </div>
-        </section>
-      )}
-
-      {settings.stats && settings.stats.length > 0 && (
-        <section className="section section-soft">
-          <div className="wrap stats">
-            {settings.stats.map((s) => (
-              <div className="stat" key={s.id}>
-                <strong>{s.value}</strong>
-                <span>{s.label}</span>
+            <div className="points">
+              <div className="point">
+                <h3>A receipt for every payment</h3>
+                <p>Each payment, big or small, gets a numbered receipt the parent keeps on their phone.</p>
               </div>
+              <div className="point">
+                <h3>Filed under the right learner</h3>
+                <p>No more matching deposit slips and mobile money messages by hand at the end of term.</p>
+              </div>
+              <div className="point">
+                <h3>Balances you can trust</h3>
+                <p>See who has paid, who owes, and how much, class by class, whenever you need it.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="perforation perforation-on-yellow" aria-hidden="true" />
+
+      <section className="section section-yellow" aria-labelledby="how-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="how-title">How it works</h2>
+          </div>
+          <ol className="stubs" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+            {steps.map((s) => (
+              <li className="stub" key={s.id}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
             ))}
-          </div>
-        </section>
-      )}
+          </ol>
+        </div>
+      </section>
 
-      {partners.docs.length > 0 && (
-        <section className="section">
-          <div className="wrap">
-            <h2>Pay through channels parents already use</h2>
-            <div className="logo-strip">
-              {partners.docs.map((p) => {
-                const logo = mediaUrl(p.logo, 'thumbnail')
-                return logo ? (
-                  <img key={p.id} src={logo} alt={p.name} loading="lazy" />
-                ) : (
-                  <span key={p.id} className="badge">
-                    {p.name}
+      <section className="section" aria-labelledby="channels-title">
+        <div className="wrap two-col">
+          <div className="section-head" style={{ marginBottom: 0 }}>
+            <h2 id="channels-title">Parents pay the way they already do.</h2>
+            <p>No new account to open, no trip to the school office. Smartfees works with the mobile money and bank channels Malawian families use every day.</p>
+          </div>
+          <div className="channels-row">
+            {partners.docs.length > 0
+              ? partners.docs.map((p) => {
+                  const logo = mediaUrl(p.logo, 'thumbnail')
+                  return (
+                    <span className="channel" key={p.id}>
+                      {logo ? <img src={logo} alt="" /> : null}
+                      {p.name}
+                    </span>
+                  )
+                })
+              : ['Airtel Money', 'TNM Mpamba', 'Bank deposit'].map((name) => (
+                  <span className="channel" key={name}>
+                    {name}
                   </span>
-                )
-              })}
+                ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="perforation perforation-on-leaf" aria-hidden="true" style={{ backgroundColor: 'var(--pink)' }} />
+      <section className="section section-pink" aria-labelledby="register-title">
+        <div className="wrap two-col">
+          <div className="section-head">
+            <h2 id="register-title">On the register.</h2>
+            <p>Schools already collecting fees with Smartfees, or being set up now.</p>
+            <div className="actions" style={{ marginTop: 12 }}>
+              <Link className="button" href="/schools">
+                Find your school
+              </Link>
             </div>
           </div>
-        </section>
-      )}
+          <SchoolRegister
+            schools={schools.docs}
+            empty="The first schools are being set up now. Yours could be next."
+          />
+        </div>
+      </section>
 
-      {schools.docs.length > 0 && (
-        <section className="section section-soft">
-          <div className="wrap">
-            <h2>Schools using Smartfees</h2>
-            <div className="grid">
-              {schools.docs.map((s) => (
-                <div className="card" key={s.id}>
-                  {mediaUrl(s.logo, 'thumbnail') && (
-                    <div className="logo-tile">
-                      <img src={mediaUrl(s.logo, 'thumbnail')!} alt="" loading="lazy" />
-                    </div>
-                  )}
-                  <div className="card-body">
-                    <h3>{s.name}</h3>
-                    <p className="muted">{s.district}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p>
-              <Link href="/schools">See all schools</Link>
+      <section className="section section-leaf" aria-labelledby="parents-title">
+        <div className="wrap split">
+          <div>
+            <h2 id="parents-title">Paying school fees? Do it from your phone.</h2>
+            <p style={{ marginTop: 16, fontSize: '1.15rem', color: 'var(--muted)' }}>
+              If your child&apos;s school is on Smartfees, pay with mobile money or the bank and get
+              your receipt straight away.
+            </p>
+            <p className="pin-note">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+              Smartfees will never ask for your PIN.
             </p>
           </div>
-        </section>
-      )}
+          <div className="actions">
+            <Link className="button" href="/download">
+              Get the app
+            </Link>
+            <Link className="button button-line" href="/for-parents">
+              How to pay
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {stories.docs.length > 0 && (
-        <section className="section">
+        <section className="section" aria-labelledby="stories-title">
           <div className="wrap">
-            <h2>Latest stories</h2>
-            <div className="grid">
+            <div className="section-head">
+              <h2 id="stories-title">Stories</h2>
+            </div>
+            <div className="receipts">
               {stories.docs.map((story) => (
                 <StoryCard key={story.id} story={story} />
               ))}
@@ -129,15 +186,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="section section-soft">
-        <div className="wrap">
-          <h2>Get the Smartfees app</h2>
-          <p className="muted">Pay fees, see receipts and track balances from your phone.</p>
-          <Link className="button" href="/download">
-            Download the app
-          </Link>
-        </div>
-      </section>
+      <Closing />
     </>
   )
 }
