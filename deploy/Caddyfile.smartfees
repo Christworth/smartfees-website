@@ -12,7 +12,12 @@ smartfees.mw, www.smartfees.mw {
 	}
 }
 
-# Optional staging site, once a staging container exists:
-# staging.smartfees.mw {
-# 	reverse_proxy smartfees-web-staging:3000
-# }
+# Test site (runs the staging branch). Hidden from search engines.
+test.smartfees.mw {
+	encode zstd gzip
+	header X-Robots-Tag "noindex, nofollow"
+	reverse_proxy smartfees-test-web:3000
+	request_body {
+		max_size 60MB
+	}
+}
