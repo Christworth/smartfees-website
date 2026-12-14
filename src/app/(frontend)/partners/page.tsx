@@ -6,17 +6,31 @@ import type { Partner } from '@/payload-types'
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Partners' }
 
-const groups: { value: Partner['category']; label: string }[] = [
-  { value: 'mobile-money', label: 'Mobile money' },
-  { value: 'bank', label: 'Banks' },
-  { value: 'technology', label: 'Technology' },
-  { value: 'government', label: 'Government' },
-  { value: 'other', label: 'Other partners' },
-]
+const CATEGORY: Record<Partner['category'], string> = {
+  'mobile-money': 'Mobile money',
+  bank: 'Bank',
+  technology: 'Payment technology',
+  government: 'Government',
+  other: 'Partner',
+}
+
+const host = (url: string) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return null
+  }
+}
 
 export default async function PartnersPage() {
   const payload = await getPayloadClient()
-  const partners = await payload.find({ collection: 'partners', limit: 100, depth: 1, overrideAccess: false })
+  const partners = await payload.find({
+    collection: 'partners',
+    limit: 100,
+    depth: 1,
+    overrideAccess: false,
+    sort: 'displayOrder',
+  })
 
   return (
     <>
@@ -28,35 +42,34 @@ export default async function PartnersPage() {
       </section>
       <section className="section">
         <div className="wrap">
-          {partners.docs.length === 0 && (
-            <p style={{ fontSize: '1.15rem', color: 'var(--muted)' }}>Partner profiles are coming soon.</p>
+          {partners.docs.length === 0 ? (
+            <p className="directory-empty">Partner profiles are coming soon.</p>
+          ) : (
+            <ul className="partner-grid">
+              {partners.docs.map((p) => {
+                const logo = mediaUrl(p.logo, 'card')
+                const site = p.website ? host(p.website) : null
+                return (
+                  <li className="partner-card" key={p.id}>
+                    <div className="partner-logo">
+                      {logo ? <img src={logo} alt={`${p.name} logo`} loading="lazy" /> : <span>{p.name}</span>}
+                    </div>
+                    <div className="partner-body">
+                      <span className="partner-tag">{CATEGORY[p.category]}</span>
+                      <h2>{p.name}</h2>
+                      {p.description && <p>{p.description}</p>}
+                      {p.website && (
+                        <a className="arrow-link" href={p.website} rel="noopener">
+                          Visit {p.name}
+                          {site && <span className="visually-hidden"> ({site})</span>}
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
           )}
-          {groups.map((g) => {
-            const items = partners.docs.filter((p) => p.category === g.value)
-            if (!items.length) return null
-            return (
-              <div key={g.value} style={{ marginBottom: 56 }}>
-                <h2 style={{ fontSize: '1.6rem', marginBottom: 20 }}>{g.label}</h2>
-                <div className="receipts">
-                  {items.map((p) => {
-                    const logo = mediaUrl(p.logo, 'card')
-                    return (
-                      <div className="receipt-card" key={p.id}>
-                        <div style={{ display: 'grid', placeItems: 'center', height: 140, padding: 24, borderBottom: '2px dotted var(--rule)' }}>
-                          {logo ? <img src={logo} alt={p.name} style={{ maxHeight: 80, width: 'auto', border: 0, aspectRatio: 'auto' }} /> : <strong style={{ fontSize: '1.4rem' }}>{p.name}</strong>}
-                        </div>
-                        <div className="body">
-                          <h3>{p.name}</h3>
-                          {p.description && <p>{p.description}</p>}
-                          {p.website && <a href={p.website} rel="noopener">Visit website</a>}
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-            )
-          })}
         </div>
       </section>
     </>

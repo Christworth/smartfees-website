@@ -110,9 +110,9 @@ p { margin: 0; max-width: 62ch; }
     box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.5);
   }
   .main-nav ul[data-open='true'] a { padding: 14px 4px; font-size: 1.15rem; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0; }
-  .header-cta { order: 2; }
+  .header-inner .header-cta { order: 2; }
 }
-@media (max-width: 380px) { .header-cta { padding: 0 12px; } .menu-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (max-width: 380px) { .header-inner .header-cta { padding: 0 12px; } .menu-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 
 /* ---------- Hero ---------- */
 .hero { padding: clamp(32px, 6vw, 72px) 0 clamp(72px, 9vw, 112px); position: relative; overflow: hidden; }
@@ -491,3 +491,43 @@ html { -webkit-tap-highlight-color: rgba(66, 118, 240, 0.2); }
   .school-map { max-width: 320px; }
   .school-map svg { max-height: 70vh; }
 }
+
+/* ---------- School directory ---------- */
+.directory-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: end; margin: 0 0 20px; max-width: 760px; }
+@media (max-width: 600px) { .directory-search { grid-template-columns: 1fr; } }
+.filters { display: grid; gap: 10px; margin-bottom: 20px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid var(--rule); background: var(--leaf); color: var(--ink); font-weight: 600; text-decoration: none;
+}
+.chip:hover { border-color: var(--carbon); text-decoration: none; }
+.chip[aria-current='true'] { background: var(--cover); border-color: var(--cover); color: #fff; }
+.directory-count { color: var(--muted); font-weight: 600; margin-bottom: 28px; }
+.directory-empty { font-size: 1.15rem; color: var(--muted); }
+.directory { display: grid; gap: 44px; }
+.district-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); margin-bottom: 16px; }
+.district-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.district-region { font: 600 1rem var(--sans); color: var(--muted); letter-spacing: 0; }
+.district-counts { display: flex; gap: 16px; }
+.school-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.school-card { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; align-items: center; background: var(--leaf); border: 1.5px solid var(--rule); border-radius: var(--radius); padding: 14px; }
+.school-logo { width: 84px; height: 84px; border-radius: 4px; background: #fff; border: 1px solid var(--rule); display: grid; place-items: center; overflow: hidden; padding: 6px; }
+.school-logo img { width: 100%; height: 100%; object-fit: contain; }
+.school-initials { font-weight: 800; font-size: 1.4rem; color: var(--carbon); }
+.school-text h3 { font-size: 1.12rem; line-height: 1.25; }
+.school-type { color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+.status-mark { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 700; font-size: 0.9rem; }
+.status-mark.is-live { color: var(--carbon); }
+.status-mark.is-onboarding { color: #8f0b21; }
+
+/* ---------- Partners ---------- */
+.partner-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.partner-card { background: var(--leaf); border: 2px solid var(--ink); border-radius: var(--radius); display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+.partner-logo { height: 132px; display: grid; place-items: center; padding: 24px 32px; border-bottom: 2px dotted var(--rule); }
+.partner-logo img { max-height: 72px; max-width: 72%; width: auto; height: auto; object-fit: contain; }
+.partner-logo span { font-weight: 800; font-size: 1.4rem; }
+.partner-body { padding: 18px 22px 22px; display: grid; gap: 8px; align-content: start; }
+.partner-body h2 { font-size: 1.35rem; }
+.partner-body p { color: var(--muted); }
+.partner-tag { justify-self: start; font: 700 0.72rem/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--rule); border-radius: 3px; padding: 5px 7px; }
