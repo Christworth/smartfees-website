@@ -1,0 +1,55 @@
+# Production stack for the shared Contabo VPS.
+# The site joins the network of the EXISTING Caddy container (run by Daimova).
+# It publishes no ports itself: Caddy holds 80/443 and proxies to smartfees-web:3000.
+#
+#   cp .env.example .env   # then fill in real values
+#   docker compose up -d --build
+
+services:
+  smartfees-web:
+    build: .
+    image: smartfees-website:latest
+    container_name: smartfees-web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://smartfees:${POSTGRES_PASSWORD}@smartfees-db:5432/smartfees
+      MEDIA_DIR: /app/media
+    volumes:
+      - smartfees_media:/app/media
+    depends_on:
+      smartfees-db:
+        condition: service_healthy
+    networks:
+      - internal
+      - caddy
+
+  smartfees-db:
+    image: postgres:16-alpine
+    container_name: smartfees-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smartfees
+      POSTGRES_USER: smartfees
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - smartfees_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U smartfees -d smartfees']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+volumes:
+  smartfees_media:
+  smartfees_pgdata:
+
+networks:
+  internal:
+  caddy:
+    external: true
+    # Set CADDY_NETWORK in .env to the network the Daimova Caddy container uses
+    # (find it with: docker inspect <caddy-container> --format '{{json .NetworkSettings.Networks}}').
+    name: ${CADDY_NETWORK}
