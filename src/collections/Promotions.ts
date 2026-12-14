@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isEditor } from '../access'
+import { isTestSite } from '../lib/site'
 
 export const Promotions: CollectionConfig = {
   slug: 'promotions',
@@ -12,7 +13,8 @@ export const Promotions: CollectionConfig = {
       'Offers shown on /promotions and in a banner on the home page. A prize draw needs a MAGLA permit before it is advertised publicly.',
   },
   access: {
-    read: ({ req: { user } }) => (user ? true : { active: { equals: true } }),
+    // The test site shows every promotion so it can be previewed; the live site only shows active ones.
+    read: ({ req: { user } }) => (user || isTestSite() ? true : { active: { equals: true } }),
     create: isEditor,
     update: isEditor,
     delete: isEditor,
