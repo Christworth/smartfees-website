@@ -5,6 +5,7 @@ import { EnquiryForm } from '@/components/EnquiryForm'
 import { LearnerRecord } from '@/components/LearnerRecord'
 import { SchoolRegister } from '@/components/SchoolRegister'
 import { StoryCard } from '@/components/StoryCard'
+import { appLinks } from '@/lib/appLinks'
 import { getPayloadClient, mediaUrl } from '@/lib/payload'
 
 export const dynamic = 'force-dynamic'
@@ -17,12 +18,14 @@ const defaultSteps = [
 
 export default async function HomePage() {
   const payload = await getPayloadClient()
-  const [settings, partners, schools, stories] = await Promise.all([
+  const [settings, partners, schools, stories, app] = await Promise.all([
     payload.findGlobal({ slug: 'site-settings', depth: 1 }),
     payload.find({ collection: 'partners', limit: 12, depth: 1, overrideAccess: false }),
     payload.find({ collection: 'schools', sort: '-featured', limit: 6, depth: 1, overrideAccess: false }),
     payload.find({ collection: 'stories', limit: 3, depth: 1, overrideAccess: false }),
+    payload.findGlobal({ slug: 'app-links', depth: 1 }),
   ])
+  const { googlePlayUrl } = appLinks(app)
   const steps = settings.steps?.length ? settings.steps : defaultSteps
 
   return (
@@ -161,9 +164,9 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="actions">
-            <Link className="button" href="/download">
-              Get the app
-            </Link>
+            <a className="button" href={googlePlayUrl} rel="noopener">
+              Get it on Google Play
+            </a>
             <Link className="button button-line" href="/for-parents">
               How to pay
             </Link>
