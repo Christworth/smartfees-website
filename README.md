@@ -55,8 +55,8 @@ The VPS already runs Daimova (whose Caddy container holds ports 80/443) and Perm
 
 1. **Check capacity:** `free -h`, `df -h`, `docker stats --no-stream`.
 2. **Read-only deploy key:** on the VPS, create an SSH key for this repo, add its public half in GitHub under *Settings → Deploy keys* (read-only), then
-   `git clone git@github.com:Christworth/smartfees-website.git /opt/smartfees-website`.
-3. **Settings:** `cd /opt/smartfees-website && cp .env.example .env`, fill in `PAYLOAD_SECRET`, `POSTGRES_PASSWORD`, `NEXT_PUBLIC_SERVER_URL=https://smartfees.mw`, and `CADDY_NETWORK` (find it with `docker inspect <caddy-container>`). Then `chmod 600 .env`.
+   `git clone git@github.com:Christworth/smartfees-website.git ~/apps/smartfees`.
+3. **Settings:** `cd ~/apps/smartfees && cp .env.example .env`, fill in `PAYLOAD_SECRET`, `POSTGRES_PASSWORD`, `NEXT_PUBLIC_SERVER_URL=https://smartfees.mw`, and `CADDY_NETWORK` (find it with `docker inspect <caddy-container>`). Then `chmod 600 .env`.
 4. **Start:** `docker compose up -d --build`.
 5. **Caddy:** back up the current Caddyfile, append the blocks in `deploy/Caddyfile.smartfees`, then validate and **reload** (commands are in that file). Check Daimova and Permit Pending still load.
 6. **DNS at Africa Registry:** A records for `smartfees.mw` and `www.smartfees.mw` to the VPS IP. Caddy issues HTTPS certificates automatically.
@@ -68,10 +68,10 @@ The VPS already runs Daimova (whose Caddy container holds ports 80/443) and Perm
 Add these repository secrets in GitHub (*Settings → Secrets and variables → Actions*), using a dedicated deploy user and key, not a personal key:
 
 - `CONTABO_HOST`: the VPS IP
-- `CONTABO_USER`: the deploy user on the VPS (needs Docker access and owns `/opt/smartfees-website`)
+- `CONTABO_USER`: the deploy user on the VPS (needs Docker access and owns `~/apps/smartfees`)
 - `CONTABO_DEPLOY_KEY`: the private SSH key for that user
 
-Rollback: each deploy tags the previous image with its commit hash. Retag it as `latest` and run `docker compose up -d smartfees-web`.
+Rollback: each deploy tags the previous image with its commit hash. Retag it as `latest` and run `docker compose up -d sfweb`.
 
 ## Content rules
 

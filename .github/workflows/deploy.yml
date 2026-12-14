@@ -23,12 +23,12 @@ jobs:
           key: ${{ secrets.CONTABO_DEPLOY_KEY }}
           script: |
             set -e
-            cd /opt/smartfees-website
+            cd ~/apps/smartfees
             PREVIOUS=$(git rev-parse --short HEAD)
             git fetch --depth 1 origin main
             git reset --hard origin/main
             # Keep the previous image so a rollback is one command.
             docker tag smartfees-website:latest smartfees-website:$PREVIOUS || true
-            docker compose up -d --build smartfees-web
+            docker compose up -d --build sfweb
             docker image prune -f
             echo "Deployed $(git rev-parse --short HEAD) (previous: $PREVIOUS)"

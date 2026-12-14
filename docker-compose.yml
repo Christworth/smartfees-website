@@ -1,32 +1,36 @@
-# Production stack for the shared Contabo VPS.
+# Stack for the shared Contabo VPS. One copy per APP_NAME:
+#   APP_NAME=smartfees       -> live site (smartfees.mw)
+#   APP_NAME=smartfees-test  -> test site (test.smartfees.mw)
+# Run each copy from its own folder with its own .env (docker compose uses the folder name as project name).
 # The site joins the network of the EXISTING Caddy container (run by Daimova).
-# It publishes no ports itself: Caddy holds 80/443 and proxies to smartfees-web:3000.
+# It publishes no ports itself: Caddy holds 80/443 and proxies to <APP_NAME>-web:3000.
 #
 #   cp .env.example .env   # then fill in real values
 #   docker compose up -d --build
 
 services:
-  smartfees-web:
+  sfweb:
     build: .
-    image: smartfees-website:latest
-    container_name: smartfees-web
+    image: ${APP_NAME:-smartfees}-website:latest
     restart: unless-stopped
     env_file: .env
     environment:
-      DATABASE_URL: postgres://smartfees:${POSTGRES_PASSWORD}@smartfees-db:5432/smartfees
+      DATABASE_URL: postgres://smartfees:${POSTGRES_PASSWORD}@db:5432/smartfees
       MEDIA_DIR: /app/media
     volumes:
       - smartfees_media:/app/media
     depends_on:
-      smartfees-db:
+      db:
         condition: service_healthy
     networks:
-      - internal
-      - caddy
+      internal:
+      caddy:
+        # Caddy reaches this copy as <APP_NAME>-web:3000
+        aliases:
+          - ${APP_NAME:-smartfees}-web
 
-  smartfees-db:
+  db:
     image: postgres:16-alpine
-    container_name: smartfees-db
     restart: unless-stopped
     environment:
       POSTGRES_DB: smartfees
