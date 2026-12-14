@@ -22,14 +22,13 @@ export default async function ForParentsPage() {
 
   return (
     <>
+      {promotion && <PromoBanner promotion={promotion} />}
       <section className="page-head on-cover">
         <div className="wrap">
           <h1>Pay school fees from your phone.</h1>
           <p>No queue at the bank, no slip to carry to school. Smartfees will never ask for your PIN.</p>
         </div>
       </section>
-
-      {promotion && <PromoBanner promotion={promotion} />}
 
       <section className="section section-yellow">
         <div className="wrap">

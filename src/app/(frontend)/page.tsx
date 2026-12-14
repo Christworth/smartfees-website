@@ -33,6 +33,7 @@ export default async function HomePage() {
 
   return (
     <>
+      {promotion && <PromoBanner promotion={promotion} />}
       <section className="hero on-cover" aria-labelledby="hero-title">
         <div className="wrap hero-grid">
           <div>
@@ -62,8 +63,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      {promotion && <PromoBanner promotion={promotion} />}
 
       <section className="section section-leaf" aria-labelledby="record-title">
         <div className="wrap record-grid">
