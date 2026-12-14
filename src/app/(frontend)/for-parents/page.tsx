@@ -28,6 +28,7 @@ export default async function ForParentsPage() {
 
       <section className="section section-yellow">
         <div className="wrap">
+          <h2 className="visually-hidden">How to pay</h2>
           <ol className="stubs" style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {steps.map((s) => (
               <li className="stub" key={s.title}>

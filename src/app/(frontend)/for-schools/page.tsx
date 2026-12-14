@@ -28,6 +28,7 @@ export default async function ForSchoolsPage() {
         <div className="wrap record-grid">
           <LearnerRecord />
           <div className="points">
+            <h2 className="visually-hidden">Why schools use Smartfees</h2>
             <div className="point">
               <h3>Less cash on the premises</h3>
               <p>Payments go straight from the parent&apos;s phone or bank to the school&apos;s account.</p>
