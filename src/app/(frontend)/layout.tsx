@@ -59,7 +59,7 @@ export default async function FrontendLayout({ children }: { children: React.Rea
                 </Link>
                 <p style={{ marginTop: 14 }}>
                   A product of{' '}
-                  <a href="https://smarttechnologies.mw" rel="noopener">
+                  <a href="https://smarttechnologies.tech" rel="noopener">
                     Smart Technologies Ltd
                   </a>
                   , Malawi.
