@@ -6,7 +6,7 @@
 
 smartfees.mw, www.smartfees.mw {
 	encode zstd gzip
-	reverse_proxy smartfees-web:3000
+	reverse_proxy localhost:3100
 	request_body {
 		max_size 60MB
 	}
@@ -16,7 +16,7 @@ smartfees.mw, www.smartfees.mw {
 test.smartfees.mw {
 	encode zstd gzip
 	header X-Robots-Tag "noindex, nofollow"
-	reverse_proxy smartfees-test-web:3000
+	reverse_proxy localhost:3101
 	request_body {
 		max_size 60MB
 	}

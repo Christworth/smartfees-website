@@ -56,7 +56,7 @@ The VPS already runs Daimova (whose Caddy container holds ports 80/443) and Perm
 1. **Check capacity:** `free -h`, `df -h`, `docker stats --no-stream`.
 2. **Read-only deploy key:** on the VPS, create an SSH key for this repo, add its public half in GitHub under *Settings → Deploy keys* (read-only), then
    `git clone git@github.com:Christworth/smartfees-website.git ~/apps/smartfees`.
-3. **Settings:** `cd ~/apps/smartfees && cp .env.example .env`, fill in `PAYLOAD_SECRET`, `POSTGRES_PASSWORD`, `NEXT_PUBLIC_SERVER_URL=https://smartfees.mw`, and `CADDY_NETWORK` (find it with `docker inspect <caddy-container>`). Then `chmod 600 .env`.
+3. **Settings:** `cd ~/apps/smartfees && cp .env.example .env`, fill in `PAYLOAD_SECRET`, `POSTGRES_PASSWORD`, `NEXT_PUBLIC_SERVER_URL=https://smartfees.mw`, and `APP_PORT` (a free local port: 3100 for live, 3101 for test; Daimova's Caddy uses host networking and forwards to localhost). Then `chmod 600 .env`.
 4. **Start:** `docker compose up -d --build`.
 5. **Caddy:** back up the current Caddyfile, append the blocks in `deploy/Caddyfile.smartfees`, then validate and **reload** (commands are in that file). Check Daimova and Permit Pending still load.
 6. **DNS at Africa Registry:** A records for `smartfees.mw` and `www.smartfees.mw` to the VPS IP. Caddy issues HTTPS certificates automatically.

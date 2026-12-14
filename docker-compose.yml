@@ -2,8 +2,9 @@
 #   APP_NAME=smartfees       -> live site (smartfees.mw)
 #   APP_NAME=smartfees-test  -> test site (test.smartfees.mw)
 # Run each copy from its own folder with its own .env (docker compose uses the folder name as project name).
-# The site joins the network of the EXISTING Caddy container (run by Daimova).
-# It publishes no ports itself: Caddy holds 80/443 and proxies to <APP_NAME>-web:3000.
+# Daimova's Caddy runs with host networking and holds ports 80/443.
+# Each copy publishes its app on a private port bound to 127.0.0.1 only (APP_PORT),
+# and Caddy proxies to localhost:<APP_PORT>. Nothing is exposed to the internet directly.
 #
 #   cp .env.example .env   # then fill in real values
 #   docker compose up -d --build
@@ -22,12 +23,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    ports:
+      - '127.0.0.1:${APP_PORT:-3100}:3000'
     networks:
-      internal:
-      caddy:
-        # Caddy reaches this copy as <APP_NAME>-web:3000
-        aliases:
-          - ${APP_NAME:-smartfees}-web
+      - internal
 
   db:
     image: postgres:16-alpine
@@ -52,8 +51,3 @@ volumes:
 
 networks:
   internal:
-  caddy:
-    external: true
-    # Set CADDY_NETWORK in .env to the network the Daimova Caddy container uses
-    # (find it with: docker inspect <caddy-container> --format '{{json .NetworkSettings.Networks}}').
-    name: ${CADDY_NETWORK}
