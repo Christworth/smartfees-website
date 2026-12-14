@@ -7,7 +7,9 @@ import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import React from 'react'
 
+import { ContactList } from '@/components/ContactList'
 import { MainNav } from '@/components/MainNav'
+import { contactGroups } from '@/lib/contacts'
 import { getPayloadClient } from '@/lib/payload'
 import './styles.css'
 
@@ -84,7 +86,8 @@ export default async function FrontendLayout({ children }: { children: React.Rea
                 </ul>
               </div>
               <div>
-                <ul>
+                <ContactList groups={contactGroups(settings)} variant="footer" />
+                <ul style={{ marginTop: 16 }}>
                   {settings.phone && (
                     <li>
                       <a href={`tel:${settings.phone.replace(/\s/g, '')}`}>{settings.phone}</a>
@@ -95,14 +98,6 @@ export default async function FrontendLayout({ children }: { children: React.Rea
                       <a href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`}>WhatsApp</a>
                     </li>
                   )}
-                  {settings.email && (
-                    <li>
-                      <a href={`mailto:${settings.email}`}>{settings.email}</a>
-                    </li>
-                  )}
-                  <li>
-                    <Link href="/contact">Contact us</Link>
-                  </li>
                   {settings.socialLinks?.map((s) => (
                     <li key={s.id}>
                       <a href={s.url} rel="noopener">

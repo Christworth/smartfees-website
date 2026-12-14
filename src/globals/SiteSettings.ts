@@ -56,6 +56,33 @@ export const SiteSettings: GlobalConfig = {
         {
           label: 'Contact',
           fields: [
+            {
+              name: 'contacts',
+              type: 'array',
+              label: 'Contact emails',
+              admin: {
+                description:
+                  'Shown in the footer, on the Contact page and next to the demo form. Rows with the same purpose are grouped. If empty, the built-in Smartfees addresses are shown.',
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'purpose',
+                      type: 'select',
+                      required: true,
+                      options: [
+                        { label: 'Onboarding enquiries', value: 'onboarding' },
+                        { label: 'Technical contact', value: 'technical' },
+                        { label: 'General', value: 'general' },
+                      ],
+                    },
+                    { name: 'email', type: 'email', required: true },
+                  ],
+                },
+              ],
+            },
             { name: 'phone', type: 'text' },
             { name: 'whatsapp', type: 'text', admin: { description: 'International format, e.g. 265...' } },
             { name: 'email', type: 'email' },

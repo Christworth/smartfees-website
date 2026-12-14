@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { LearnerRecord } from '@/components/LearnerRecord'
+import { contactGroups } from '@/lib/contacts'
 import { getPayloadClient } from '@/lib/payload'
 
 export const dynamic = 'force-dynamic'
@@ -11,6 +12,7 @@ export default async function ForSchoolsPage() {
   const payload = await getPayloadClient()
   const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
   const faqs = settings.faqs?.filter((f) => f.audience === 'schools') ?? []
+  const onboarding = contactGroups(settings).find((g) => g.purpose === 'onboarding')
 
   return (
     <>
@@ -54,6 +56,18 @@ export default async function ForSchoolsPage() {
           <div className="section-head">
             <h2>Request a demo</h2>
             <p>Tell us about your school. We will call to arrange a visit or a video call at a time that suits you.</p>
+            {onboarding && (
+              <p>
+                Prefer email? Write to{' '}
+                {onboarding.emails.map((e, i) => (
+                  <span key={e}>
+                    {i > 0 && ' or '}
+                    <a href={`mailto:${e}`}>{e}</a>
+                  </span>
+                ))}
+                .
+              </p>
+            )}
           </div>
           <EnquiryForm type="demo" serial="000002" />
         </div>
