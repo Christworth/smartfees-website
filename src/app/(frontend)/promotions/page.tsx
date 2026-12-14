@@ -31,6 +31,9 @@ export default async function PromotionsPage() {
             <div className="wrap promo-head">
               <div>
                 {i === 0 && <p className="promo-kicker">Promotion</p>}
+                {!p.active && (
+                  <p className="preview-flag">Test site preview: not yet switched on for the live site</p>
+                )}
                 <h1>{p.headline}</h1>
                 <p>{p.summary}</p>
                 <div className="actions" style={{ marginTop: 28 }}>
