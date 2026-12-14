@@ -1,0 +1,18 @@
+# Site blocks to ADD to the existing Daimova Caddyfile on the Contabo VPS.
+# Do not replace that file, and do not touch the Daimova or Permit Pending blocks.
+# Validate, then reload (never restart):
+#   docker exec <caddy> caddy validate --config /etc/caddy/Caddyfile
+#   docker exec <caddy> caddy reload --config /etc/caddy/Caddyfile
+
+smartfees.mw, www.smartfees.mw {
+	encode zstd gzip
+	reverse_proxy smartfees-web:3000
+	request_body {
+		max_size 60MB
+	}
+}
+
+# Optional staging site, once a staging container exists:
+# staging.smartfees.mw {
+# 	reverse_proxy smartfees-web-staging:3000
+# }
